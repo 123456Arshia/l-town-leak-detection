@@ -4,7 +4,7 @@ import numpy as np
 import pandas as pd
 import unittest
 
-from leakml.evaluate import bootstrap_intervals, evaluate_predictions
+from leakml.evaluate import bootstrap_intervals, detection_count_forecast, evaluate_predictions
 
 
 def cluster_table():
@@ -34,6 +34,21 @@ def overlap_case():
 
 
 class TestEvaluation(unittest.TestCase):
+    def test_serialized_zeroes_do_not_count_as_alarms(self):
+        pred, labels, events = overlap_case()
+        expected, records = evaluate_predictions(pred, labels, events, cluster_table())
+        pred["alarm"] = pred["alarm"].astype(str)
+        labels["leak_active"] = labels["leak_active"].astype(str)
+        actual, other = evaluate_predictions(pred, labels, events, cluster_table())
+        self.assertEqual(actual, expected)
+        pd.testing.assert_frame_equal(other, records)
+
+    def test_expected_count_confidence_bounds_scale_with_event_count(self):
+        bounds = detection_count_forecast(8, 8, future_events=20)
+        self.assertAlmostEqual(bounds["detected_interval"][0], 20 * 0.025 ** (1 / 8))
+        self.assertEqual(bounds["detected_interval"][1], 20)
+        self.assertIn("Expected detections", bounds["interval_target"])
+
     def test_overlapping_events_have_separate_credit_and_misses_are_penalized(self):
         pred, labels, events = overlap_case()
         metrics, per_event = evaluate_predictions(pred, labels, events, cluster_table())

@@ -85,6 +85,9 @@ def _score_frames(
         raise ValueError("alarm must contain only zero or one")
     if not np.isin(truth, [0, 1]).all():
         raise ValueError("leak_active must contain only zero or one")
+    # Keep the validated numeric values. In Python, even the string "0" is truthy.
+    predictions = predictions.assign(alarm=alarm.astype(bool))
+    labels = labels.assign(leak_active=truth.astype(int))
     return predictions, labels, lower, upper
 
 
@@ -371,10 +374,10 @@ def detection_count_forecast(detected: int, total: int, future_events: int = 20,
                              confidence: float = 0.95) -> dict[str, Any]:
     """Exact binomial (Clopper-Pearson) bounds on the per-event detection rate.
 
-    The bounds are scaled to a hypothetical set of ``future_events`` comparable
-    events. They treat the observed events as independent trials with a common
-    detection probability, which overlapping leak episodes violate, so they
-    are a stated approximation rather than a guarantee for the hidden data.
+    Scaling the rate bounds by the number of comparable events gives a
+    confidence interval for the expected count, E[X] = n p. A realized count
+    also varies from trial to trial. Overlapping events can share alarms,
+    which weakens the independent-trials assumption.
     With every event detected the lower bound equals ``(alpha/2)**(1/total)``.
     """
     from scipy.stats import beta
@@ -392,10 +395,11 @@ def detection_count_forecast(detected: int, total: int, future_events: int = 20,
         "rate_interval": [low, high],
         "confidence_level": float(confidence),
         "method": "Clopper-Pearson exact binomial, two-sided",
-        "rule_of_three_lower_rate": (1.0 - 3.0 / total) if detected == total else None,
+        "rule_of_three_lower_rate": max(0.0, 1.0 - 3.0 / total) if detected == total else None,
         "future_events": int(future_events),
         "expected_detected": future_events * detected / total,
         "detected_interval": [future_events * low, future_events * high],
-        "caveat": "Assumes independent events with a common detection probability; "
-                  "overlapping episodes make the true uncertainty larger.",
+        "interval_target": "Expected detections across the specified number of comparable events",
+        "caveat": "The binomial model assumes independent events with a common detection probability. "
+                  "Overlapping events can share alarms, so nominal confidence coverage may fail.",
     }

@@ -19,6 +19,8 @@ jobs:
       - name: Unit and frozen-model tests
         run: python -m unittest discover -s tests -v
         working-directory: code
+      - name: Regenerate study figures from published results
+        run: python code/tools/plot_results.py --published-only --output scratch/figures --formats png
       - name: Generate a day of sensor inputs and run the public CLI
         run: |
           python examples/generate_demo.py demo-input

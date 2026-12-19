@@ -142,9 +142,9 @@ def run_junction_simulations(input_root=None, workers=2):
     model_path, _, sensors, network, fingerprint = _load_simulation_inputs(input_root)
     nodes = list(network.junction_name_list)
     cache_path = paths.NODE_CACHE
-    baseline, completed, _ = _read_simulation_cache(cache_path, fingerprint)
+    baseline, completed, previous_run = _read_simulation_cache(cache_path, fingerprint)
     print(f"Loaded {len(completed)} cached junction simulations", flush=True)
-    warnings_by_node = {}
+    warnings_by_node = previous_run.get("warnings_by_simulation", {})
     if baseline is None:
         p0, q0, level0, notes = simulate_hourly(model_path, sensors)
         baseline = (p0, q0, level0)
@@ -184,8 +184,6 @@ def run_junction_simulations(input_root=None, workers=2):
                               f"({time.perf_counter()-started:.1f}s)", flush=True)
             finally:
                 checkpoint()
-    else:
-        checkpoint()
     missing = sorted(set(nodes) - set(completed))
     if missing:
         raise RuntimeError(f"No results for {len(missing)} junctions: {missing[:5]}")

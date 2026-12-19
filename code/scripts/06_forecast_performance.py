@@ -1,8 +1,8 @@
 """Write the performance forecast from the frozen holdout results.
 
-Read the scored metrics, bootstrap intervals, and event CSV, then add exact
-binomial bounds on the detected-event count. The stage only uses saved results,
-so it can also refresh the forecast from an existing run.
+Scale an exact binomial confidence interval for the detection probability
+to obtain bounds for the expected number of detections in a hypothetical
+set of comparable events. This stage uses only saved results.
 """
 from __future__ import annotations
 
@@ -33,14 +33,15 @@ def main() -> None:
     forecast = {
         "auroc_central_proxy": metrics["auroc"],
         "detection_rate_central_proxy": metrics["event_detection_rate"],
-        f"detected_count_if_{n}_events": n * metrics["event_detection_rate"],
+        f"detected_count_if_{n}_events": bounds["expected_detected"],
         "detection_count_bounds": bounds,
         "search_effort_central_proxy": metrics["search_effort"],
         "local_resampling_intervals": intervals,
         "interpretation": (
-            "Historical local-holdout proxies conditional on a similar domain and event mix. "
-            "AUROC and search-effort intervals are fixed-prediction bootstrap percentiles; the "
-            "detected-count interval is an exact binomial bound that assumes independent events."
+            "AUROC and search-effort intervals use fixed-prediction bootstrap percentiles. "
+            "The detected_interval field scales the Clopper-Pearson rate interval by the "
+            "number of hypothetical events. It estimates the expected count. Predicting "
+            "the realized count would also require modeling future sampling variation."
         ),
         "refreshed_utc": datetime.now(timezone.utc).isoformat(),
         "refreshed_by": paths.relative(Path(__file__)),
@@ -49,7 +50,7 @@ def main() -> None:
     (paths.PREPARATION / "performance_forecast.json").write_text(json.dumps(forecast, indent=2) + "\n")
     print(json.dumps({"detected": bounds["detected"], "total": bounds["total"],
                       "rate_interval": [round(x, 4) for x in bounds["rate_interval"]],
-                      f"detected_of_{n}_interval": [round(x, 1) for x in bounds["detected_interval"]],
+                      f"expected_detections_in_{n}_events_ci": [round(x, 1) for x in bounds["detected_interval"]],
                       "search_effort": metrics["search_effort"], "auroc": metrics["auroc"]}))
 
 

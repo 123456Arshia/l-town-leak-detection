@@ -16,7 +16,7 @@ The final evaluation covers **32,256 five-minute readings** from September 11 th
 | How often did an event interval contain an alarm? | **8 of 8** |
 | How long from labeled onset to the first credited alarm? | **50 minutes** median |
 | How often did an eligible day contain a false alarm? | **2 of 12 days** |
-| How much of the network was searched through the correct cluster? | **27.45%** of pipes on average |
+| What fraction of pipes would a ranked search cover through the correct cluster? | **27.45%** of pipes on average |
 | How often did the true cluster rank first at alarm times? | **75.92%**, averaged equally across events |
 
 The eight intervals form two connected episodes. A single alarm can count for overlapping leaks. The two incipient leaks waited more than 35 hours for their first credited alarms. The figure shows how both model ranking and cluster size affect search effort. [Per-event scores](docs/results/03_selection/test_events.csv) · [Uncertainty and limitations](docs/study.md#transfer-and-uncertainty)

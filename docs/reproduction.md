@@ -10,8 +10,10 @@ The automated tests cover aligned timestamps, causal filling of missing readings
 (cd code && python -m unittest discover -s tests -v)
 python examples/generate_demo.py demo-input
 python code/predict.py demo-input demo-predictions.csv --strict
-python code/tools/plot_results.py --event-only --output scratch/figures --formats png
+python code/tools/plot_results.py --published-only --output scratch/figures --formats png
 ```
+
+The plotting command regenerates the development comparison and holdout search-effort figures from the archived tables. The 15-minute challenger trained only a detector, so its row has a single bar.
 
 The predictor reads four timestamp-aligned CSVs with the sensor names fitted during training. It saves one row per timestamp. In its default mode it can restore the fitted column order, forward-fill gaps and use training medians at the beginning of a missing series. The JSON summary lists repairs. Strict mode rejects such changes. Irregular cadence or missing sensor identities raise an error. [Input schema](data.md) · [Predictor](../code/leakml/predictor.py)
 
@@ -48,7 +50,7 @@ python code/tools/plot_results.py
 | 01–03 | Audit the data, run the baseline and junction simulations, compare candidate cluster counts, and verify the 905-pipe assignment. Results go in `docs/results/01_problem/`. Stage 02 reuses a matching simulation cache if present. |
 | 04 | Fit the candidate models, logistic/cosine baseline, alarm and simulation-only localization experiment. The selected pair goes in `networks/artifacts/final/`. Development comparisons, holdout scores and transfer results go in `docs/results/02_methods/` through `04_assumption/`. |
 | 05 | Compare simulated and observed pressure-change signatures for individual events. |
-| 06 | Recompute an extrapolation from the 2018 holdout under stated sampling assumptions. This step consumes saved scores. |
+| 06 | Use the saved holdout scores to estimate the expected detection count under an independent-event model. |
 | 07 | Run the tests, validate the full-year inference contract and compare CLI output against the training-run predictions. |
 
 To compare a refit with the publication, run the following in the **refit checkout**, pointing to the original checkout’s reference files. The local original run used fixed seeds. Different BLAS implementations and hardware can affect model fitting.

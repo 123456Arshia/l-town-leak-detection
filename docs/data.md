@@ -21,7 +21,7 @@ The script checks the SHA-256 of each input against the files used in the origin
 | `data/historical_2018/leak_flows_m3h.csv` | Individual leak flow series for the 20 affected pipes |
 | `networks/L-TOWN_Model.inp` | Course EPANET model used to generate hydraulic signatures |
 
-Exact retraining and holdout scoring require these course files. For inference, the frozen model reads only the four measured signal tables.
+To verify the frozen holdout scores, pass the directory containing the seven course CSVs to `python scripts/verify_holdout.py /path/to/historical_2018`. The checker uses the published model and pipe assignments. Rebuilding the hydraulic signatures also requires the course EPANET model. Inference alone reads only the four sensor tables.
 
 ## Run inference on public data
 

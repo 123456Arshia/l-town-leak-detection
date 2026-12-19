@@ -157,7 +157,6 @@ def plot_cluster_coverage(out, dpi, formats):
 
 def plot_comparison(out, dpi, formats):
     frame = pd.read_csv(paths.METHODS / "comparison.csv")
-    selection = _read_json(paths.SELECTION)
     final = _read_json(paths.HOLDOUT / "final_summary.json")
     detector_dev = final["development_metrics"]
     holdout = final["holdout_metrics"]
@@ -166,18 +165,26 @@ def plot_comparison(out, dpi, formats):
     expected.add("logistic_and_cosine_baseline")
     if set(frame.name) != expected or frame.name.duplicated().any():
         raise ValueError("Expected one completed row per protocol design and baseline")
+    # Only the detector was retrained for the 15-minute challenger.
+    challenger = protocol["detector_challenger"]["name"]
+    frame.loc[len(frame), ["name", "auroc"]] = [
+        challenger, final["alarm_policy"]["challenger_development_auroc"]
+    ]
     labels = [MODEL_LABELS.get(n, n) for n in frame.name]
     y = np.arange(len(frame))
     fig, axes = plt.subplots(1, 2, figsize=(12.8, 6.0), sharey=True)
     for ax, key, title, choice in zip(
         axes, ["auroc", "oracle_search_effort"],
         ["Detection AUROC", "Oracle-alarm search effort"],
-        [selection["detector"], selection["localizer"]],
+        [final["selected_detector"], final["selected_localizer"]],
     ):
+        scored = frame if key == "auroc" else frame[frame.name != challenger]
         colors = [TEAL if name == choice else (GRAY if name == "logistic_and_cosine_baseline" else "#A2C7CF")
-                  for name in frame.name]
-        bars = ax.barh(y, frame[key], color=colors, height=0.65)
-        for bar, name, value in zip(bars, frame.name, frame[key]):
+                  for name in scored.name]
+        bars = ax.barh(scored.index, scored[key], color=colors, height=0.65)
+        if key == "oracle_search_effort":
+            ax.text(0.02, y[-1], "Detector only", color=MUTED, va="center", fontsize=9)
+        for bar, name, value in zip(bars, scored.name, scored[key]):
             if name == choice:
                 bar.set_edgecolor(NAVY)
                 bar.set_linewidth(1.6)
@@ -195,7 +202,7 @@ def plot_comparison(out, dpi, formats):
     fig.suptitle("Model comparison on the development period", x=0.04, y=0.98,
                  ha="left", fontsize=15, fontweight="bold")
     fig.text(0.04, 0.025,
-             "16 Jun–09 Sep 2018. Outlined bars identify selected models among the original candidates.\n"
+             "16 Jun–09 Sep 2018. Outlined bars identify the selected detector and localizer.\n"
              "Oracle alarms bypass detection. Localization scores average the three development leak events equally.\n"
              f"Selected detector false-alarm days: development {detector_dev['false_alarm_days']}/{detector_dev['eligible_days']}, "
              f"holdout {holdout['false_alarm_days']}/{holdout['eligible_days']} eligible days. The 24-hour post-repair exclusion applies.",
@@ -290,7 +297,7 @@ def plot_event_search_effort(out, dpi, formats):
     fig, ax = plt.subplots(figsize=(12.0, 6.0))
     detected = events.detected.astype(str).str.lower().isin(["true", "1"])
     ax.barh(y, events.search_effort, color=np.where(detected, TEAL, GRAY), height=.65,
-            label="Measured search effort")
+            label="Estimated search effort")
     ax.scatter(lower_bound, y, s=48, marker="D", facecolors="white", edgecolors=NAVY,
                linewidths=1.4, zorder=4, label="Perfect-ranking lower bound")
     for i, row in enumerate(events.itertuples(index=False)):
@@ -307,10 +314,10 @@ def plot_event_search_effort(out, dpi, formats):
     ax.invert_yaxis()
     ax.set_xlim(0, 1.0)
     ax.set_xticks(np.arange(0, 1.01, .2))
-    ax.set_xlabel(f"Fraction of all {n_pipes} pipes searched (lower is better)")
+    ax.set_xlabel(f"Fraction of {n_pipes} pipes through the true cluster (lower is better)")
     ax.grid(axis="x")
     ax.legend(frameon=False, fontsize=9, loc="upper left", bbox_to_anchor=(0, -0.13), ncol=2)
-    fig.suptitle("Search effort for each fully observed holdout leak", x=0.045, y=0.98,
+    fig.suptitle("Estimated search effort for the recorded holdout leak intervals", x=0.045, y=0.98,
                  ha="left", fontsize=15, fontweight="bold")
     fig.text(0.045, 0.025,
              "Diamond = true-cluster size / 905. Eventwise lower bounds may not be jointly attainable when leaks overlap.\n"
@@ -328,12 +335,16 @@ def main():
                         help="render the network and cluster coverage figures after simulation")
     subset.add_argument("--event-only", action="store_true",
                         help="render the holdout event figure from the published tables")
+    subset.add_argument("--published-only", action="store_true",
+                        help="render both study figures using only the published tables")
     parser.add_argument("--dpi", type=int, default=220)
     parser.add_argument("--formats", nargs="+", default=["png", "svg"], choices=["png", "svg", "pdf"])
     args = parser.parse_args()
     out = args.output or paths.FIGURES
     setup_style()
-    if args.event_only:
+    if args.published_only:
+        plot_comparison(out, args.dpi, args.formats)
+    if args.event_only or args.published_only:
         plot_event_search_effort(out, args.dpi, args.formats)
         return
     plot_network(out, args.dpi, args.formats)
@@ -350,9 +361,8 @@ def main():
     if not args.stable_only:
         selection = _read_json(paths.SELECTION)
         source_manifest.update({
-            "model_comparison": [rel(paths.METHODS / "comparison.csv"), rel(paths.SELECTION),
-                                 rel(paths.candidate_dir(selection["detector"]) / "development.json"),
-                                 rel(paths.HOLDOUT / "test_metrics.json")],
+            "model_comparison": [rel(paths.METHODS / "comparison.csv"),
+                                 rel(paths.METHODS / "protocol.json"), rel(paths.HOLDOUT / "final_summary.json")],
             "learning_curves": [rel(paths.SELECTION)] + sorted({
                 rel(paths.candidate_dir(selection[component]) / "development.json") for component in ["detector", "localizer"]
             }),
