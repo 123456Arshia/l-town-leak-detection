@@ -28,10 +28,12 @@ To score an existing course input directory in place, pass its path directly to 
 
 ## Refit the complete pipeline
 
-Use a separate checkout for retraining. The pipeline writes fitted artifacts, plots and results to the same paths as the published version. After setting up that checkout and preparing the course inputs, run the following in order.
+Use a separate checkout for retraining. The pipeline writes fitted artifacts, plots and results to the same paths as the published version. After setting up that checkout and preparing the course inputs, run the following in order. The copy step seeds the working cache with the published study’s junction simulation outputs. Stage 02 verifies the fingerprint against the network, sensor list and simulation configuration. For a fresh set of 782 EPANET simulations, omit the two cache setup lines in a fresh checkout.
 
 ```sh
 python code/scripts/01_audit_historical_data.py
+mkdir -p networks/artifacts/hydraulics
+cp reference/junction_simulations.npz networks/artifacts/hydraulics/node_simulation_cache.npz
 python code/scripts/02_simulate_hydraulic_network.py --workers 2
 python code/scripts/03_cluster_pipes.py
 python code/scripts/04_train_and_select_models.py --epochs 60 --synthetic-segments 240
@@ -56,3 +58,9 @@ python scripts/verify_holdout.py --reference "/path/to/original-checkout/docs/re
 ```
 
 The primary measurements, historical forecast and transfer diagnostic are identified in the [scientific study](study.md). Each uses a different evaluation population or assumption.
+
+## What reproduced on release
+
+Scoring the published model reproduced all eight event records and the complete aggregate score table. Retraining with the reference simulation outputs reproduced the archived holdout metrics and intervals. A separate run regenerated all 782 junction simulations from an empty cache. Pipe assignments, detector AUROC, credited event alarms, delays and false-alarm days matched. The new localizer yielded 26.98% search effort and 75.80% Top-1, compared with 27.45% and 75.92% for the published model. The recorded simulation arrays differ slightly between runs. The precise source of that numerical difference was not established. [Machine-readable verification](results/reproduction.json)
+
+The 2.4 MiB [reference cache](../reference/junction_simulations.npz) contains junction identifiers, the configuration fingerprint, and simulated hourly pressure, flow and tank-level arrays for the baseline and reference leaks. The measured course sensor and label tables are supplied separately by the course.

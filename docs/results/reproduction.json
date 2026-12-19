@@ -1,0 +1,50 @@
+{
+  "input_scenario": "Course L-Town 2018",
+  "frozen_model": {
+    "matched_holdout_records": 8,
+    "matched_aggregate_and_protocol_fields": 18,
+    "absolute_tolerance": 1e-05
+  },
+  "reference_simulation_refit": {
+    "includes_all_782_junctions": true,
+    "simulation_cache_sha256": "33035c73c3a8dfef93a68ccbb3fdb36f5c5d0fdf4b7729c8c87057f81481729c",
+    "holdout_metrics_equal_published": true,
+    "holdout_intervals_equal_published": true,
+    "metrics": {
+      "auroc": 0.9014638979053216,
+      "average_precision": 0.98837148857562,
+      "events_detected": 8,
+      "events_total": 8,
+      "median_detection_delay_hours": 0.8333333333333333,
+      "false_alarm_days": 2,
+      "eligible_days": 12,
+      "search_effort": 0.27447032463013327,
+      "top1_accuracy": 0.7591678804665988
+    }
+  },
+  "fresh_simulation_refit": {
+    "junctions_recomputed": 782,
+    "workers": 4,
+    "cluster_assignments_match": true,
+    "holdout_fields_differing_from_reference": [
+      "search_effort",
+      "top1_accuracy"
+    ],
+    "metrics": {
+      "auroc": 0.9014638979053216,
+      "average_precision": 0.98837148857562,
+      "events_detected": 8,
+      "events_total": 8,
+      "median_detection_delay_hours": 0.8333333333333333,
+      "false_alarm_days": 2,
+      "eligible_days": 12,
+      "search_effort": 0.269771936585822,
+      "top1_accuracy": 0.7580334238281674
+    }
+  },
+  "public_battledim_2018": {
+    "inference_rows": 105120,
+    "input_repairs": 0,
+    "scoring_performed": false
+  }
+}
