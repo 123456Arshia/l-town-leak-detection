@@ -1,0 +1,36 @@
+name: Scientific checks
+
+on: [push, pull_request, workflow_dispatch]
+
+permissions:
+  contents: read
+
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+          cache: pip
+          cache-dependency-path: code/requirements.txt
+      - run: python -m pip install -r code/requirements.txt
+      - name: Unit and frozen-model tests
+        run: python -m unittest discover -s tests -v
+        working-directory: code
+      - name: Generate a day of sensor inputs and run the public CLI
+        run: |
+          python examples/generate_demo.py demo-input
+          python code/predict.py demo-input demo-predictions.csv --strict
+          python - <<'PY'
+          import pandas as pd
+          from numpy.testing import assert_allclose
+          p = pd.read_csv("demo-predictions.csv", parse_dates=["Timestamp"])
+          clusters = [f"c{i}" for i in range(10)]
+          assert list(p) == ["Timestamp", "p_leak", "alarm", *clusters]
+          assert len(p) == 288 and p.Timestamp.is_unique
+          assert p["p_leak"].between(0, 1).all() and p["alarm"].isin([0, 1]).all()
+          assert p[clusters].ge(0).all().all()
+          assert_allclose(p[clusters].sum(axis=1), 1, atol=1e-6)
+          PY

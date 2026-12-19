@@ -1,0 +1,50 @@
+{
+  "confidence_level": 0.95,
+  "n_bootstrap": 200,
+  "seed": 42,
+  "n_calendar_days": 112,
+  "n_events": 8,
+  "notes": [
+    "Conditional on fixed predictions; no model-retraining/selection uncertainty.",
+    "Day blocks preserve within-day dependence, not dependence across leak days.",
+    "Event resampling does not preserve correlation between overlapping events.",
+    "Few events and connected overlapping episodes can make intervals optimistic.",
+    "These intervals describe resampling variability on the local test split."
+  ],
+  "auroc": {
+    "low": 0.8432376873609517,
+    "high": 0.9389279066696488,
+    "valid_replicates": 200,
+    "method": "calendar_day_block_percentile"
+  },
+  "average_precision": {
+    "low": 0.9791631871277324,
+    "high": 0.9958644301530212,
+    "valid_replicates": 200,
+    "method": "calendar_day_block_percentile"
+  },
+  "search_effort": {
+    "low": 0.19204838699463175,
+    "high": 0.336813494326076,
+    "valid_replicates": 200,
+    "method": "event_row_percentile_overlap_dependence_not_preserved"
+  },
+  "top1_accuracy": {
+    "low": 0.49854732283673464,
+    "high": 0.9658145102464338,
+    "valid_replicates": 200,
+    "method": "event_row_percentile_overlap_dependence_not_preserved"
+  },
+  "event_detection_rate": {
+    "low": 1.0,
+    "high": 1.0,
+    "valid_replicates": 200,
+    "method": "event_row_percentile_overlap_dependence_not_preserved"
+  },
+  "median_detection_delay_hours": {
+    "low": 0.08333333333333333,
+    "high": 35.416666666666664,
+    "valid_replicates": 200,
+    "method": "event_row_percentile_overlap_dependence_not_preserved"
+  }
+}

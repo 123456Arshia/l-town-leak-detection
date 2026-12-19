@@ -1,0 +1,109 @@
+{
+  "model_sha256": "1b9ba161e3aebe02a916876d60c2126ee76f75e9f0d23c9ec4dfffd59cc0c366",
+  "cache_fingerprint": "ca9fb954fc0b1de8fcaf5954569b322da490fc054bda0ce222df21e39b539c38",
+  "wntr_version": "1.4.0",
+  "n_junctions": 782,
+  "n_pipes": 905,
+  "n_sensors": 33,
+  "junctions_computed_this_run": 782,
+  "duration_hours": 48,
+  "hydraulic_step_seconds": 900,
+  "retained_interval_seconds": [
+    86400,
+    172800
+  ],
+  "retained_interval_end_exclusive": true,
+  "reference_diameter_m": 0.015,
+  "discharge_coefficient": 0.75,
+  "signature_definition": "leak pressure minus no-leak pressure, second-day hourly mean",
+  "pipe_approximation": "mean of available junction endpoint signatures",
+  "one_junction_endpoint_pipes": [
+    "p227",
+    "p235",
+    "p239"
+  ],
+  "selected_K": 10,
+  "selection_rule": "highest simulation-only non-null silhouette, then smaller K",
+  "clustering_candidates": [
+    {
+      "K": 10,
+      "silhouette_nonnull": 0.5390700697898865,
+      "smallest_cluster": 2,
+      "largest_cluster": 302,
+      "max_between_centroid_cosine": 0.9526069164276123,
+      "reserved_null_cluster": 1
+    },
+    {
+      "K": 15,
+      "silhouette_nonnull": 0.5038952231407166,
+      "smallest_cluster": 2,
+      "largest_cluster": 175,
+      "max_between_centroid_cosine": 0.9847880601882935,
+      "reserved_null_cluster": 1
+    },
+    {
+      "K": 20,
+      "silhouette_nonnull": 0.4749206304550171,
+      "smallest_cluster": 2,
+      "largest_cluster": 174,
+      "max_between_centroid_cosine": 0.9919233322143555,
+      "reserved_null_cluster": 1
+    }
+  ],
+  "numerical_null_threshold_l2_m": 1e-05,
+  "numerical_null_pipe_count": 2,
+  "numerical_null_cluster_id": 0,
+  "below_one_local_noise_sd_pipe_count": 6,
+  "noise_estimator": "MAD adjacent 5-minute pressure differences / 0.67449 / sqrt(2), floor 0.001 m",
+  "noise_training_end_exclusive": "2018-06-15",
+  "noise_leak_free_adjacent_pairs": 11805,
+  "noise_sigma_m_median": 0.052417904125373546,
+  "noise_sigma_floor_sensor_count": 1,
+  "real_event_coverage_clusters": 9,
+  "no_real_event_clusters": [
+    0
+  ],
+  "diameter_scaling_checks": [
+    {
+      "node": "n500",
+      "diameter_m": 0.009,
+      "pressure_scaling_relative_l2_error": 0.07105770823545028,
+      "warnings": []
+    },
+    {
+      "node": "n500",
+      "diameter_m": 0.024,
+      "pressure_scaling_relative_l2_error": 0.07420438868520017,
+      "warnings": []
+    }
+  ],
+  "endpoint_approximation_checks": [
+    {
+      "pipe_id": "p101",
+      "relative_l2_error": 0.0008893348837079258,
+      "mean_signature_cosine": 0.9999996557674989,
+      "warnings": []
+    },
+    {
+      "pipe_id": "p451",
+      "relative_l2_error": 0.003428873861689323,
+      "mean_signature_cosine": 0.9999947550690028,
+      "warnings": []
+    },
+    {
+      "pipe_id": "p801",
+      "relative_l2_error": 0.0012682926164800789,
+      "mean_signature_cosine": 0.9999995020218398,
+      "warnings": []
+    }
+  ],
+  "warnings_by_simulation": {},
+  "wall_time_seconds": 172.92072081700098,
+  "limits": [
+    "One simulated second day approximates a network with weekly demand patterns.",
+    "Endpoint averaging approximates a midpoint leak and can be inaccurate for individual pipes.",
+    "Numerically null pressure signatures do not establish that all other sensor channels are uninformative.",
+    "Local-noise screening is descriptive and does not measure a trained detector's sensitivity.",
+    "The provided network differs from the process generating the historical measurements."
+  ]
+}

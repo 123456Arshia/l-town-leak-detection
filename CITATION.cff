@@ -1,0 +1,13 @@
+cff-version: 1.2.0
+message: "If you use this coursework implementation, please cite the repository and the original L-Town benchmark."
+type: software
+title: "Detecting and localizing leaks in the L-Town water network with multilayer perceptrons"
+authors:
+  - family-names: Taghavinejad
+    given-names: Arshia
+repository-code: "https://github.com/123456Arshia/l-town-leak-detection"
+keywords:
+  - leak detection
+  - hydraulic simulation
+  - multilayer perceptrons
+  - leak localization

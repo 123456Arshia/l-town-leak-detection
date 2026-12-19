@@ -1,0 +1,30 @@
+{
+  "score_start": "2018-09-11 00:00:00",
+  "score_end": "2018-12-31 23:55:00",
+  "n_timesteps": 32256,
+  "positive_fraction": 0.9025917658730159,
+  "auroc": 0.9014638979053216,
+  "average_precision": 0.98837148857562,
+  "events_total": 8,
+  "events_detected": 8,
+  "event_detection_rate": 1.0,
+  "median_detection_delay_hours": 0.8333333333333333,
+  "false_alarm_days": 2,
+  "eligible_days": 12,
+  "eligible_timesteps": 2854,
+  "false_alarm_days_per_30": 5.0,
+  "search_effort": 0.27447032463013327,
+  "top1_accuracy": 0.7591678804665988,
+  "boundary_events_excluded": [],
+  "protocol": {
+    "event_policy": "fully_observed_start_and_end_within_inclusive_bounds",
+    "search_effort": "mean_alarm_timestamps_then_equal_event_mean",
+    "missed_event": "search_effort_1_top1_0",
+    "rank_ties": "ascending_cluster_id",
+    "false_alarm_denominator": "days_with_at_least_one_eligible_timestep",
+    "repair_exclusion": "inclusive_[repair,repair+24h]",
+    "row_metrics": "all_scored_timestamps_including_overlapping_leaks",
+    "overlap": "events_scored_separately_not_statistically_independent",
+    "grader": "documented_local_interpretation_instructor_code_unavailable"
+  }
+}

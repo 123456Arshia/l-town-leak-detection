@@ -1,0 +1,15 @@
+.venv/
+__pycache__/
+*.py[cod]
+.pytest_cache/
+.DS_Store
+/data/
+/networks/L-TOWN_Model.inp
+/networks/artifacts/candidates/
+/networks/artifacts/hydraulics/
+/networks/artifacts/experiments/
+/demo-input/
+/demo-predictions.csv
+/predictions.csv
+/scratch/
+/.prepare-*/

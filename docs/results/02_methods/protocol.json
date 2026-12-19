@@ -1,0 +1,120 @@
+{
+  "train_end_exclusive": "2018-06-15 00:00:00",
+  "development_score_start": "2018-06-16 00:00:00",
+  "development_end_inclusive": "2018-09-09 23:55:00",
+  "holdout_score_start": "2018-09-11 00:00:00",
+  "holdout_end": "2018-12-31 23:55:00",
+  "boundary_guard_hours": 24,
+  "training_stride_minutes": 60,
+  "prediction_stride_minutes": 5,
+  "detector_selection": "The denser, regime-weighted challenger replaces the incumbent only if its feasible rule has fewer eligible false-alarm days than the recalibrated incumbent and loses at most 0.02 development AUROC.",
+  "localizer_selection": "lowest development oracle-alarm mean search effort among MLP candidates",
+  "alarm_selection": "Minimize eligible false-alarm days on development. Preserve all incumbent detections, allow up to one hour of added delay per detected event, and retain active-row recall within five percentage points. Keep the original incumbent rule if no feasible rule reduces false-alarm days.",
+  "legacy_comparison_alarm_selection": "development timestep balanced accuracy on fixed threshold/smoothing/persistence grid",
+  "operating_alarm_grid": {
+    "thresholds": [
+      0.95,
+      0.96,
+      0.97,
+      0.98,
+      0.99
+    ],
+    "smooth_steps": [
+      6,
+      12,
+      24,
+      36
+    ],
+    "persistence_steps": [
+      3,
+      6,
+      12,
+      18,
+      24
+    ]
+  },
+  "operating_alarm_constraints": {
+    "max_event_delay_increase_hours": 1.0,
+    "max_active_recall_loss": 0.05,
+    "max_challenger_auroc_loss": 0.02,
+    "incumbent_detector": "residual_6h_aux",
+    "incumbent_rule": {
+      "threshold": 0.95,
+      "smooth_steps": 12,
+      "persistence_steps": 12
+    },
+    "tie_break": "Higher active-row recall, fewer eligible alarm readings, then shorter total state window."
+  },
+  "detector_challenger": {
+    "name": "residual_6h_aux_15m",
+    "stride_minutes": 15,
+    "pump_on_min_m3h": 1.0,
+    "healthy_pump_on_weight": 2.0,
+    "healthy_high_inflow_quantile": 0.75,
+    "healthy_high_inflow_weight": 3.0
+  },
+  "refit_after_selection": false,
+  "reason_no_refit": "Preserve exactly the fitted probabilities and development-selected alarm calibration",
+  "synthetic_only_hypothesis": "Simulation differences transfer enough to give oracle top1>=0.50 AND search_effort<=0.50 on the 20 measured events",
+  "synthetic_only_epochs_fixed": 40,
+  "synthetic_only_is_not_used_for_model_selection": true,
+  "localization_target": "one example per active event with equal-event weights, class-balanced in training",
+  "activity_definition": "Inclusive metadata start/end, including progressive onsets with zero measured flow",
+  "hidden_layers": [
+    64,
+    32
+  ],
+  "activation": "relu",
+  "optimizer": "adam",
+  "learning_rate": 0.001,
+  "alpha_l2": 0.001,
+  "batch_size": 256,
+  "max_epochs": 60,
+  "seed": 42,
+  "configs": [
+    {
+      "name": "raw_1h",
+      "window_hours": 1,
+      "mode": "raw",
+      "auxiliary": false,
+      "augment": false
+    },
+    {
+      "name": "residual_1h",
+      "window_hours": 1,
+      "mode": "residual",
+      "auxiliary": false,
+      "augment": false
+    },
+    {
+      "name": "residual_6h",
+      "window_hours": 6,
+      "mode": "residual",
+      "auxiliary": false,
+      "augment": false
+    },
+    {
+      "name": "residual_24h",
+      "window_hours": 24,
+      "mode": "residual",
+      "auxiliary": false,
+      "augment": false
+    },
+    {
+      "name": "residual_6h_aux",
+      "window_hours": 6,
+      "mode": "residual",
+      "auxiliary": true,
+      "augment": false
+    },
+    {
+      "name": "residual_6h_augmented",
+      "window_hours": 6,
+      "mode": "residual",
+      "auxiliary": false,
+      "augment": true
+    }
+  ],
+  "holdout_use": "The local 2018 holdout was reviewed for the initial submission. This revision freezes choices using the development interval only and then replays the same local holdout for retrospective comparison.",
+  "data_scope": "Supplied labeled course 2018 sensors and the course-model hydraulic signatures only."
+}

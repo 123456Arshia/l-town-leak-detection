@@ -1,0 +1,237 @@
+{
+  "hypothesis": "Simulation differences transfer enough to give oracle top1>=0.50 AND search_effort<=0.50 on the 20 measured events",
+  "passed": true,
+  "all_20_event_oracle": {
+    "score_start": "2018-01-01 00:00:00",
+    "score_end": "2018-12-31 23:55:00",
+    "n_timesteps": 105120,
+    "positive_fraction": 0.8176750380517503,
+    "auroc": 0.5,
+    "average_precision": 0.8176750380517503,
+    "events_total": 20,
+    "events_detected": 20,
+    "event_detection_rate": 1.0,
+    "median_detection_delay_hours": 0.0,
+    "false_alarm_days": 67,
+    "eligible_days": 67,
+    "eligible_timesteps": 16574,
+    "false_alarm_days_per_30": 30.0,
+    "search_effort": 0.22560119487567362,
+    "top1_accuracy": 0.7364317398863175,
+    "boundary_events_excluded": [],
+    "protocol": {
+      "event_policy": "fully_observed_start_and_end_within_inclusive_bounds",
+      "search_effort": "mean_alarm_timestamps_then_equal_event_mean",
+      "missed_event": "search_effort_1_top1_0",
+      "rank_ties": "ascending_cluster_id",
+      "false_alarm_denominator": "days_with_at_least_one_eligible_timestep",
+      "repair_exclusion": "inclusive_[repair,repair+24h]",
+      "row_metrics": "all_scored_timestamps_including_overlapping_leaks",
+      "overlap": "events_scored_separately_not_statistically_independent",
+      "grader": "documented_local_interpretation_instructor_code_unavailable"
+    }
+  },
+  "holdout_8_event_oracle": {
+    "score_start": "2018-09-11 00:00:00",
+    "score_end": "2018-12-31 23:55:00",
+    "n_timesteps": 32256,
+    "positive_fraction": 0.9025917658730159,
+    "auroc": 0.5,
+    "average_precision": 0.9025917658730159,
+    "events_total": 8,
+    "events_detected": 8,
+    "event_detection_rate": 1.0,
+    "median_detection_delay_hours": 0.0,
+    "false_alarm_days": 12,
+    "eligible_days": 12,
+    "eligible_timesteps": 2854,
+    "false_alarm_days_per_30": 30.0,
+    "search_effort": 0.2609676552316734,
+    "top1_accuracy": 0.719543300216587,
+    "boundary_events_excluded": [],
+    "protocol": {
+      "event_policy": "fully_observed_start_and_end_within_inclusive_bounds",
+      "search_effort": "mean_alarm_timestamps_then_equal_event_mean",
+      "missed_event": "search_effort_1_top1_0",
+      "rank_ties": "ascending_cluster_id",
+      "false_alarm_denominator": "days_with_at_least_one_eligible_timestep",
+      "repair_exclusion": "inclusive_[repair,repair+24h]",
+      "row_metrics": "all_scored_timestamps_including_overlapping_leaks",
+      "overlap": "events_scored_separately_not_statistically_independent",
+      "grader": "documented_local_interpretation_instructor_code_unavailable"
+    }
+  },
+  "note": "Only localization fields have meaning here; alarm=1 uses oracle leak times. No measured positive-leak examples or location labels entered localizer fitting or epoch selection. Normal baseline and background selection used training-period healthy labels.",
+  "training": {
+    "epochs_run": 40,
+    "selected_epoch": 40,
+    "training_seconds": 0.6673513340001591,
+    "parameter_count": 11434,
+    "hidden_layers": [
+      64,
+      32
+    ],
+    "trace": [
+      {
+        "epoch": 1,
+        "training_loss": 2.0254360581627697
+      },
+      {
+        "epoch": 2,
+        "training_loss": 1.464873579713124
+      },
+      {
+        "epoch": 3,
+        "training_loss": 1.080238941074288
+      },
+      {
+        "epoch": 4,
+        "training_loss": 0.8428194471483741
+      },
+      {
+        "epoch": 5,
+        "training_loss": 0.70267102991587
+      },
+      {
+        "epoch": 6,
+        "training_loss": 0.6136146293980851
+      },
+      {
+        "epoch": 7,
+        "training_loss": 0.5513456833110056
+      },
+      {
+        "epoch": 8,
+        "training_loss": 0.5052296454306235
+      },
+      {
+        "epoch": 9,
+        "training_loss": 0.46920622506484444
+      },
+      {
+        "epoch": 10,
+        "training_loss": 0.439389622624119
+      },
+      {
+        "epoch": 11,
+        "training_loss": 0.4139130275089234
+      },
+      {
+        "epoch": 12,
+        "training_loss": 0.39229372433625237
+      },
+      {
+        "epoch": 13,
+        "training_loss": 0.37278093299636694
+      },
+      {
+        "epoch": 14,
+        "training_loss": 0.35580249084719345
+      },
+      {
+        "epoch": 15,
+        "training_loss": 0.3398567342720401
+      },
+      {
+        "epoch": 16,
+        "training_loss": 0.32558589216206263
+      },
+      {
+        "epoch": 17,
+        "training_loss": 0.3123851338709135
+      },
+      {
+        "epoch": 18,
+        "training_loss": 0.30040308695648815
+      },
+      {
+        "epoch": 19,
+        "training_loss": 0.2894919900169602
+      },
+      {
+        "epoch": 20,
+        "training_loss": 0.2798575702618348
+      },
+      {
+        "epoch": 21,
+        "training_loss": 0.27085333676321904
+      },
+      {
+        "epoch": 22,
+        "training_loss": 0.2630808061017269
+      },
+      {
+        "epoch": 23,
+        "training_loss": 0.2554128348620051
+      },
+      {
+        "epoch": 24,
+        "training_loss": 0.24829289106031655
+      },
+      {
+        "epoch": 25,
+        "training_loss": 0.24235620359263327
+      },
+      {
+        "epoch": 26,
+        "training_loss": 0.23663585749548718
+      },
+      {
+        "epoch": 27,
+        "training_loss": 0.2315776345091051
+      },
+      {
+        "epoch": 28,
+        "training_loss": 0.22659822686208872
+      },
+      {
+        "epoch": 29,
+        "training_loss": 0.22224212102119426
+      },
+      {
+        "epoch": 30,
+        "training_loss": 0.21841967894728104
+      },
+      {
+        "epoch": 31,
+        "training_loss": 0.21412585829436476
+      },
+      {
+        "epoch": 32,
+        "training_loss": 0.21080070683793894
+      },
+      {
+        "epoch": 33,
+        "training_loss": 0.20741991174349028
+      },
+      {
+        "epoch": 34,
+        "training_loss": 0.20391957459155005
+      },
+      {
+        "epoch": 35,
+        "training_loss": 0.2007632507960075
+      },
+      {
+        "epoch": 36,
+        "training_loss": 0.19747996524708797
+      },
+      {
+        "epoch": 37,
+        "training_loss": 0.19427832242810794
+      },
+      {
+        "epoch": 38,
+        "training_loss": 0.19129805157923963
+      },
+      {
+        "epoch": 39,
+        "training_loss": 0.18819577479615485
+      },
+      {
+        "epoch": 40,
+        "training_loss": 0.18501836586184772
+      }
+    ]
+  }
+}

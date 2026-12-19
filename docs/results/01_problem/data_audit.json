@@ -1,0 +1,559 @@
+{
+  "created_utc": "2026-11-01T10:16:13.362693+00:00",
+  "source_files": [
+    {
+      "file": "historical_2018/demands_Lh.csv",
+      "bytes": 56922737,
+      "sha256": "e0bd720b263cf56a80732202d66614e3852c7a5993311e1df4eb2adc69a7e7ac"
+    },
+    {
+      "file": "historical_2018/flows_m3h.csv",
+      "bytes": 3968960,
+      "sha256": "ba90e1eb641a14734958a2160ea45e8898522ff340c343eac1c69cc492c0f621"
+    },
+    {
+      "file": "historical_2018/labels.csv",
+      "bytes": 3069003,
+      "sha256": "a49812df57079a17389481bb17a59e1ec38a9eab39b65265ab2eaf8db80aa874"
+    },
+    {
+      "file": "historical_2018/leak_flows_m3h.csv",
+      "bytes": 10650763,
+      "sha256": "7f698909e271e4fb10064cb303216cb8ced5129246449ab4a1fffc2fa14df486"
+    },
+    {
+      "file": "historical_2018/leaks.csv",
+      "bytes": 1867,
+      "sha256": "7b0c2701adff6d71cc0051ce6dd0fa453fa0c1458c54ab5da109f2fa6cb7ce96"
+    },
+    {
+      "file": "historical_2018/levels_m.csv",
+      "bytes": 2617300,
+      "sha256": "55ec0b9f02a084a9f69ae60a3d2337465a4eccfb09d9974a4f1561bf346b4967"
+    },
+    {
+      "file": "historical_2018/pressures_m.csv",
+      "bytes": 22557644,
+      "sha256": "0a6f7d52d7f295d0ab3c6223a85e9e1f4bcf02e8aa850db798874621544cb94e"
+    },
+    {
+      "file": "network/L-TOWN_Model.inp",
+      "bytes": 409786,
+      "sha256": "1b9ba161e3aebe02a916876d60c2126ee76f75e9f0d23c9ec4dfffd59cc0c366"
+    }
+  ],
+  "time_axis": {
+    "start": "2018-01-01T00:00:00",
+    "end": "2018-12-31T23:55:00",
+    "rows": 105120,
+    "cadence_seconds": 300.0,
+    "timezone": "unspecified/naive in source",
+    "missing_grid_timestamps": 0
+  },
+  "tables": {
+    "pressures": {
+      "rows": 105120,
+      "value_columns": 33,
+      "column_order": [
+        "n1",
+        "n4",
+        "n31",
+        "n54",
+        "n105",
+        "n114",
+        "n163",
+        "n188",
+        "n215",
+        "n229",
+        "n288",
+        "n296",
+        "n332",
+        "n342",
+        "n410",
+        "n415",
+        "n429",
+        "n458",
+        "n469",
+        "n495",
+        "n506",
+        "n516",
+        "n519",
+        "n549",
+        "n613",
+        "n636",
+        "n644",
+        "n679",
+        "n722",
+        "n726",
+        "n740",
+        "n752",
+        "n769"
+      ],
+      "missing_values": 0,
+      "non_finite_values": 0,
+      "duplicate_timestamps": 0,
+      "sorted": true,
+      "exactly_aligned_with_pressures": true,
+      "unit": "m"
+    },
+    "flows": {
+      "rows": 105120,
+      "value_columns": 3,
+      "column_order": [
+        "PUMP_1",
+        "p227",
+        "p235"
+      ],
+      "missing_values": 0,
+      "non_finite_values": 0,
+      "duplicate_timestamps": 0,
+      "sorted": true,
+      "exactly_aligned_with_pressures": true,
+      "unit": "m3/h"
+    },
+    "levels": {
+      "rows": 105120,
+      "value_columns": 1,
+      "column_order": [
+        "T1"
+      ],
+      "missing_values": 0,
+      "non_finite_values": 0,
+      "duplicate_timestamps": 0,
+      "sorted": true,
+      "exactly_aligned_with_pressures": true,
+      "unit": "m"
+    },
+    "demands": {
+      "rows": 105120,
+      "value_columns": 82,
+      "column_order": [
+        "n1",
+        "n2",
+        "n3",
+        "n4",
+        "n6",
+        "n7",
+        "n8",
+        "n9",
+        "n10",
+        "n11",
+        "n13",
+        "n16",
+        "n17",
+        "n18",
+        "n19",
+        "n20",
+        "n21",
+        "n22",
+        "n23",
+        "n24",
+        "n25",
+        "n26",
+        "n27",
+        "n28",
+        "n29",
+        "n30",
+        "n31",
+        "n32",
+        "n33",
+        "n34",
+        "n35",
+        "n36",
+        "n39",
+        "n40",
+        "n41",
+        "n42",
+        "n43",
+        "n44",
+        "n45",
+        "n343",
+        "n344",
+        "n345",
+        "n346",
+        "n347",
+        "n349",
+        "n350",
+        "n351",
+        "n352",
+        "n353",
+        "n354",
+        "n355",
+        "n356",
+        "n357",
+        "n358",
+        "n360",
+        "n361",
+        "n362",
+        "n364",
+        "n365",
+        "n366",
+        "n367",
+        "n368",
+        "n369",
+        "n370",
+        "n371",
+        "n372",
+        "n373",
+        "n374",
+        "n375",
+        "n376",
+        "n377",
+        "n378",
+        "n379",
+        "n381",
+        "n382",
+        "n383",
+        "n384",
+        "n385",
+        "n386",
+        "n387",
+        "n388",
+        "n389"
+      ],
+      "missing_values": 0,
+      "non_finite_values": 0,
+      "duplicate_timestamps": 0,
+      "sorted": true,
+      "exactly_aligned_with_pressures": true,
+      "unit": "L/h"
+    },
+    "labels": {
+      "rows": 105120,
+      "value_columns": 3,
+      "column_order": [
+        "leak_active",
+        "n_active",
+        "total_leak_m3h"
+      ],
+      "missing_values": 0,
+      "non_finite_values": 0,
+      "duplicate_timestamps": 0,
+      "sorted": true,
+      "exactly_aligned_with_pressures": true,
+      "unit": "mixed; see column names"
+    },
+    "leak_flows": {
+      "rows": 105120,
+      "value_columns": 20,
+      "column_order": [
+        "p262",
+        "p420",
+        "p446",
+        "p323",
+        "p75",
+        "p732",
+        "p382",
+        "p835",
+        "p859",
+        "p9",
+        "p819",
+        "p177",
+        "p678",
+        "p281",
+        "p366",
+        "p707",
+        "p695",
+        "p591",
+        "p423",
+        "p132"
+      ],
+      "missing_values": 0,
+      "non_finite_values": 0,
+      "duplicate_timestamps": 0,
+      "sorted": true,
+      "exactly_aligned_with_pressures": true,
+      "unit": "m3/h"
+    }
+  },
+  "units": {
+    "pressures": "m",
+    "flows": "m3/h",
+    "levels": "m",
+    "demands": "L/h",
+    "leak_flows": "m3/h",
+    "total_leak_m3h": "m3/h",
+    "diameter_m": "m"
+  },
+  "overall": {
+    "event_count": 20,
+    "event_types": {
+      "abrupt": 13,
+      "incipient": 7
+    },
+    "leak_prevalence": 0.8176750380517503,
+    "active_count_distribution": {
+      "0": 19166,
+      "1": 69271,
+      "2": 16683
+    },
+    "overlap_hours": 1390.25
+  },
+  "consistency": {
+    "inclusive_event_end_count_mismatch_rows": 0,
+    "exclusive_event_end_count_mismatch_rows": 20,
+    "best_matching_event_end_convention": "inclusive",
+    "event_interval_vs_leak_active_mismatch_rows": 0,
+    "n_active_vs_leak_active_mismatch_rows": 0,
+    "invalid_event_time_order": 0,
+    "event_pipes_missing_from_leak_flow_columns": [],
+    "leak_flow_columns_without_events": [],
+    "total_flow_max_abs_difference_m3h": 7.105427357601002e-15,
+    "total_flow_mean_abs_difference_m3h": 1.5398641266205083e-16,
+    "total_flow_rounding_tolerance_m3h": 0.105000001,
+    "total_flow_mismatch_beyond_rounding_rows": 0,
+    "events_crossing_split_boundaries": []
+  },
+  "monthly": [
+    {
+      "month": "2018-01",
+      "rows": 8928,
+      "leak_rows": 5688,
+      "leak_prevalence": 0.6370967741935484,
+      "overlap_rows": 1743,
+      "max_active": 2,
+      "event_starts": 3,
+      "starting_events": [
+        "L01",
+        "L02",
+        "L03"
+      ]
+    },
+    {
+      "month": "2018-02",
+      "rows": 8064,
+      "leak_rows": 5435,
+      "leak_prevalence": 0.6739831349206349,
+      "overlap_rows": 0,
+      "max_active": 1,
+      "event_starts": 2,
+      "starting_events": [
+        "L04",
+        "L05"
+      ]
+    },
+    {
+      "month": "2018-03",
+      "rows": 8928,
+      "leak_rows": 7080,
+      "leak_prevalence": 0.793010752688172,
+      "overlap_rows": 0,
+      "max_active": 1,
+      "event_starts": 1,
+      "starting_events": [
+        "L06"
+      ]
+    },
+    {
+      "month": "2018-04",
+      "rows": 8640,
+      "leak_rows": 6211,
+      "leak_prevalence": 0.7188657407407407,
+      "overlap_rows": 0,
+      "max_active": 1,
+      "event_starts": 1,
+      "starting_events": [
+        "L07"
+      ]
+    },
+    {
+      "month": "2018-05",
+      "rows": 8928,
+      "leak_rows": 8928,
+      "leak_prevalence": 1.0,
+      "overlap_rows": 1884,
+      "max_active": 2,
+      "event_starts": 2,
+      "starting_events": [
+        "L08",
+        "L09"
+      ]
+    },
+    {
+      "month": "2018-06",
+      "rows": 8640,
+      "leak_rows": 6190,
+      "leak_prevalence": 0.7164351851851852,
+      "overlap_rows": 0,
+      "max_active": 1,
+      "event_starts": 1,
+      "starting_events": [
+        "L10"
+      ]
+    },
+    {
+      "month": "2018-07",
+      "rows": 8928,
+      "leak_rows": 6143,
+      "leak_prevalence": 0.6880600358422939,
+      "overlap_rows": 0,
+      "max_active": 1,
+      "event_starts": 2,
+      "starting_events": [
+        "L11",
+        "L12"
+      ]
+    },
+    {
+      "month": "2018-08",
+      "rows": 8928,
+      "leak_rows": 8928,
+      "leak_prevalence": 1.0,
+      "overlap_rows": 0,
+      "max_active": 1,
+      "event_starts": 0,
+      "starting_events": []
+    },
+    {
+      "month": "2018-09",
+      "rows": 8640,
+      "leak_rows": 7095,
+      "leak_prevalence": 0.8211805555555556,
+      "overlap_rows": 3354,
+      "max_active": 2,
+      "event_starts": 2,
+      "starting_events": [
+        "L13",
+        "L14"
+      ]
+    },
+    {
+      "month": "2018-10",
+      "rows": 8928,
+      "leak_rows": 8928,
+      "leak_prevalence": 1.0,
+      "overlap_rows": 5232,
+      "max_active": 2,
+      "event_starts": 2,
+      "starting_events": [
+        "L15",
+        "L16"
+      ]
+    },
+    {
+      "month": "2018-11",
+      "rows": 8640,
+      "leak_rows": 8640,
+      "leak_prevalence": 1.0,
+      "overlap_rows": 4470,
+      "max_active": 2,
+      "event_starts": 3,
+      "starting_events": [
+        "L17",
+        "L18",
+        "L19"
+      ]
+    },
+    {
+      "month": "2018-12",
+      "rows": 8928,
+      "leak_rows": 6688,
+      "leak_prevalence": 0.7491039426523297,
+      "overlap_rows": 0,
+      "max_active": 1,
+      "event_starts": 1,
+      "starting_events": [
+        "L20"
+      ]
+    }
+  ],
+  "split_rule": {
+    "train": "timestamp < 2018-06-15",
+    "dev": "2018-06-15 <= timestamp < 2018-09-10",
+    "test": "timestamp >= 2018-09-10"
+  },
+  "splits": {
+    "train": {
+      "first_timestamp": "2018-01-01T00:00:00",
+      "last_timestamp": "2018-06-14T23:55:00",
+      "rows": 47520,
+      "normal_rows": 11811,
+      "leak_rows": 35709,
+      "leak_prevalence": 0.7514520202020202,
+      "overlap_rows": 3627,
+      "event_count": 9,
+      "event_ids": [
+        "L01",
+        "L02",
+        "L03",
+        "L04",
+        "L05",
+        "L06",
+        "L07",
+        "L08",
+        "L09"
+      ],
+      "pipe_ids": [
+        "p262",
+        "p420",
+        "p446",
+        "p323",
+        "p75",
+        "p732",
+        "p382",
+        "p835",
+        "p859"
+      ]
+    },
+    "dev": {
+      "first_timestamp": "2018-06-15T00:00:00",
+      "last_timestamp": "2018-09-09T23:55:00",
+      "rows": 25056,
+      "normal_rows": 3925,
+      "leak_rows": 21131,
+      "leak_prevalence": 0.8433508939974457,
+      "overlap_rows": 0,
+      "event_count": 3,
+      "event_ids": [
+        "L10",
+        "L11",
+        "L12"
+      ],
+      "pipe_ids": [
+        "p9",
+        "p819",
+        "p177"
+      ]
+    },
+    "test": {
+      "first_timestamp": "2018-09-10T00:00:00",
+      "last_timestamp": "2018-12-31T23:55:00",
+      "rows": 32544,
+      "normal_rows": 3430,
+      "leak_rows": 29114,
+      "leak_prevalence": 0.8946042281219272,
+      "overlap_rows": 13056,
+      "event_count": 8,
+      "event_ids": [
+        "L13",
+        "L14",
+        "L15",
+        "L16",
+        "L17",
+        "L18",
+        "L19",
+        "L20"
+      ],
+      "pipe_ids": [
+        "p678",
+        "p281",
+        "p366",
+        "p707",
+        "p695",
+        "p591",
+        "p423",
+        "p132"
+      ]
+    }
+  },
+  "decisions": [
+    "Original files are read only; no missing values are imputed and no rows/columns are silently reordered.",
+    "Signals are validated for equal sorted regular datetime indices and finite numeric values.",
+    "The time axis is not assigned an invented timezone.",
+    "Labels, event metadata and per-pipe leak flows are truth-only inputs, excluded from inference features.",
+    "AMR demand is converted from L/h to m3/h where used as a model feature.",
+    "Train/dev/test are chronological with no event crossing either proposed boundary.",
+    "Fixed split boundaries were chosen using event timing to keep events intact; held-out signal performance was not used.",
+    "This structural audit does not establish real-world provenance, physical-model accuracy or generalization."
+  ]
+}

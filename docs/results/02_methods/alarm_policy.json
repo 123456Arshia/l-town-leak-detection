@@ -1,0 +1,120 @@
+{
+  "score_start": "2018-06-16 00:00:00",
+  "score_end": "2018-09-09 23:55:00",
+  "protocol": {
+    "max_event_delay_increase_hours": 1.0,
+    "max_active_recall_loss": 0.05,
+    "max_challenger_auroc_loss": 0.02,
+    "incumbent_detector": "residual_6h_aux",
+    "incumbent_rule": {
+      "threshold": 0.95,
+      "smooth_steps": 12,
+      "persistence_steps": 12
+    },
+    "tie_break": "Higher active-row recall, fewer eligible alarm readings, then shorter total state window."
+  },
+  "incumbent_detector": "residual_6h_aux",
+  "incumbent_development_auroc": 0.804364884245205,
+  "old_rule": {
+    "threshold": 0.95,
+    "smooth_steps": 12,
+    "persistence_steps": 12,
+    "tpr": 0.6598362595239222,
+    "tnr": 0.867748144074787,
+    "balanced_accuracy": 0.7637922017993546,
+    "false_alarm_days": 7,
+    "eligible_days": 12,
+    "false_alarm_timesteps": 246,
+    "eligible_timesteps": 2773,
+    "events_detected": 3,
+    "events_total": 3,
+    "median_detection_delay_hours": 40.25,
+    "event_delay_hours": {
+      "L10": 164.91666666666666,
+      "L11": 0.6666666666666666,
+      "L12": 40.25
+    }
+  },
+  "recalibrated_incumbent_rule": {
+    "threshold": 0.97,
+    "smooth_steps": 24,
+    "persistence_steps": 6,
+    "tpr": 0.6409067247172401,
+    "tnr": 0.8963431399505086,
+    "balanced_accuracy": 0.7686249323338743,
+    "false_alarm_days": 4,
+    "eligible_days": 12,
+    "false_alarm_timesteps": 167,
+    "eligible_timesteps": 2773,
+    "events_detected": 3,
+    "events_total": 3,
+    "median_detection_delay_hours": 40.75,
+    "event_delay_hours": {
+      "L10": 165.5,
+      "L11": 1.1666666666666667,
+      "L12": 40.75
+    },
+    "feasible": true
+  },
+  "challenger_detector": "residual_6h_aux_15m",
+  "challenger_development_auroc": 0.8188117053487529,
+  "challenger_training": {
+    "stride_minutes": 15,
+    "fit_rows": 15840,
+    "fit_positive_rows": 11903,
+    "fit_healthy_rows": 3937,
+    "healthy_pump_on_rows": 1661,
+    "healthy_high_inflow_rows": 416,
+    "pump_on_min_m3h": 1.0,
+    "healthy_high_inflow_cutoff_m3h": 222.5,
+    "healthy_high_inflow_quantile": 0.75,
+    "healthy_pump_on_weight": 2.0,
+    "healthy_high_inflow_weight": 3.0,
+    "weighting": "Apply exposure weights to healthy fit rows, then balance total active and healthy weights."
+  },
+  "challenger_feasible_rule": {
+    "threshold": 0.97,
+    "smooth_steps": 6,
+    "persistence_steps": 3,
+    "tpr": 0.6310160427807486,
+    "tnr": 0.926037943359912,
+    "balanced_accuracy": 0.7785269930703302,
+    "false_alarm_days": 2,
+    "eligible_days": 12,
+    "false_alarm_timesteps": 120,
+    "eligible_timesteps": 2773,
+    "events_detected": 3,
+    "events_total": 3,
+    "median_detection_delay_hours": 34.083333333333336,
+    "event_delay_hours": {
+      "L10": 130.5,
+      "L11": 0.5833333333333334,
+      "L12": 34.083333333333336
+    },
+    "feasible": true
+  },
+  "challenger_selected": true,
+  "selected_detector": "residual_6h_aux_15m",
+  "selected_rule": {
+    "threshold": 0.97,
+    "smooth_steps": 6,
+    "persistence_steps": 3,
+    "tpr": 0.6310160427807486,
+    "tnr": 0.926037943359912,
+    "balanced_accuracy": 0.7785269930703302,
+    "false_alarm_days": 2,
+    "eligible_days": 12,
+    "false_alarm_timesteps": 120,
+    "eligible_timesteps": 2773,
+    "events_detected": 3,
+    "events_total": 3,
+    "median_detection_delay_hours": 34.083333333333336,
+    "event_delay_hours": {
+      "L10": 130.5,
+      "L11": 0.5833333333333334,
+      "L12": 34.083333333333336
+    },
+    "feasible": true
+  },
+  "holdout_use": "The local 2018 holdout was reviewed for the initial submission. This revision freezes choices using the development interval only and then replays the same local holdout for retrospective comparison."
+}

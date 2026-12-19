@@ -1,0 +1,78 @@
+{
+  "auroc_central_proxy": 0.9014638979053216,
+  "detection_rate_central_proxy": 1.0,
+  "detected_count_if_20_events": 20.0,
+  "detection_count_bounds": {
+    "detected": 8,
+    "total": 8,
+    "point_rate": 1.0,
+    "rate_interval": [
+      0.6305833524471808,
+      1.0
+    ],
+    "confidence_level": 0.95,
+    "method": "Clopper-Pearson exact binomial, two-sided",
+    "rule_of_three_lower_rate": 0.625,
+    "future_events": 20,
+    "expected_detected": 20.0,
+    "detected_interval": [
+      12.611667048943616,
+      20.0
+    ],
+    "caveat": "Assumes independent events with a common detection probability; overlapping episodes make the true uncertainty larger."
+  },
+  "search_effort_central_proxy": 0.27447032463013327,
+  "local_resampling_intervals": {
+    "confidence_level": 0.95,
+    "n_bootstrap": 200,
+    "seed": 42,
+    "n_calendar_days": 112,
+    "n_events": 8,
+    "notes": [
+      "Conditional on fixed predictions; no model-retraining/selection uncertainty.",
+      "Day blocks preserve within-day dependence, not dependence across leak days.",
+      "Event resampling does not preserve correlation between overlapping events.",
+      "Few events and connected overlapping episodes can make intervals optimistic.",
+      "These intervals describe resampling variability on the local test split."
+    ],
+    "auroc": {
+      "low": 0.8432376873609517,
+      "high": 0.9389279066696488,
+      "valid_replicates": 200,
+      "method": "calendar_day_block_percentile"
+    },
+    "average_precision": {
+      "low": 0.9791631871277324,
+      "high": 0.9958644301530212,
+      "valid_replicates": 200,
+      "method": "calendar_day_block_percentile"
+    },
+    "search_effort": {
+      "low": 0.19204838699463175,
+      "high": 0.336813494326076,
+      "valid_replicates": 200,
+      "method": "event_row_percentile_overlap_dependence_not_preserved"
+    },
+    "top1_accuracy": {
+      "low": 0.49854732283673464,
+      "high": 0.9658145102464338,
+      "valid_replicates": 200,
+      "method": "event_row_percentile_overlap_dependence_not_preserved"
+    },
+    "event_detection_rate": {
+      "low": 1.0,
+      "high": 1.0,
+      "valid_replicates": 200,
+      "method": "event_row_percentile_overlap_dependence_not_preserved"
+    },
+    "median_detection_delay_hours": {
+      "low": 0.08333333333333333,
+      "high": 35.416666666666664,
+      "valid_replicates": 200,
+      "method": "event_row_percentile_overlap_dependence_not_preserved"
+    }
+  },
+  "interpretation": "Historical local-holdout proxies conditional on a similar domain and event mix. AUROC and search-effort intervals are fixed-prediction bootstrap percentiles; the detected-count interval is an exact binomial bound that assumes independent events.",
+  "refreshed_utc": "2026-11-19T00:19:45.055723+00:00",
+  "refreshed_by": "scripts/04_refresh_forecast.py (no model refit; derived from frozen holdout outputs)"
+}
